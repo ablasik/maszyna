@@ -336,6 +336,10 @@ void MqttControls::Handle(MqttEvent const &Event)
 		{
 			drives(Event.client, command->command);
 		}
+		else if (setsPower(command->command))
+		{
+			givesBack(Event.client, command->command);
+		}
 		set(Event.client, command->command, *value, hasPower);
 		return;
 	}
@@ -362,6 +366,15 @@ void MqttControls::Handle(MqttEvent const &Event)
 void MqttControls::drives(std::uint64_t const Client, user_command const Command)
 {
 	drivers.insert_or_assign(powerSource(Command), Driver{.client = Client, .vehicle = simulation::Train->Controlled()});
+}
+
+// the power given by it from now on is somebody else's, and stays when the client is lost
+void MqttControls::givesBack(std::uint64_t const Client, user_command const Command)
+{
+	if (auto const driver{drivers.find(powerSource(Command))}; driver != drivers.end() && driver->second.client == Client)
+	{
+		drivers.erase(driver);
+	}
 }
 
 // a lever of the desk which stands at power as it's connected, or as the player comes to another cab, gives none before it was without it:

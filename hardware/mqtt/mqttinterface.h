@@ -82,6 +82,7 @@ class MqttControls
 	};
 
 	void drives(std::uint64_t Client, user_command Command);
+	void givesBack(std::uint64_t Client, user_command Command);
 	bool mayDrive(ClientState &Client, user_command Command, bool HasPower);
 	void set(std::uint64_t Client, user_command Command, double Value, bool HasPower);
 	void letGo(std::uint64_t Client, user_command Command);

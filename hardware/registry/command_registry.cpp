@@ -52,8 +52,8 @@ constexpr auto continuous_commands = std::to_array<command_metadata>( {
 } );
 
 // what a cab has, commands next to each other in user_command. a new command isn't one of them until it's put here. left out are those of
-// the simulator and the camera, and of the ones for a vehicle: the AI driver, the couplings, the pushing of the debug mode, and lightsset
-// and etcsdmi, which take two values
+// the simulator and the camera, and of the ones for a vehicle: the AI driver, the couplings, the pushing of the debug mode, and lightsset,
+// etcsdmi, blindset and blindroll, which take two values
 struct command_run
 {
 	user_command first;

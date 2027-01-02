@@ -710,6 +710,31 @@ TEST_CASE("mqtt: who gives no power doesn't take over from who does")
 	}
 }
 
+TEST_CASE("mqtt: who gave the power back doesn't answer for it")
+{
+	CabWithDesk desk;
+	test::trainId() = 5;
+	auto const cutsPower = [](std::string_view const Done) { return Done.find("controllerpoweroff") != std::string_view::npos; };
+	// what the player gives by the keyboard after it stays
+	desk.drive(5.f);
+	desk.send("command/mastercontrollerset", sent(0.f));
+	CHECK_FALSE(cutsPower(desk.leave()));
+	// by the other lever of the same controller too
+	desk.drive(5.f);
+	desk.send("command/jointcontrollerset", sent(0.5f));
+	CHECK_FALSE(cutsPower(desk.leave()));
+	// given again
+	desk.drive(5.f);
+	desk.send("command/mastercontrollerset", sent(0.f));
+	desk.send("command/mastercontrollerset", sent(5.f));
+	CHECK(cutsPower(desk.leave()));
+	// a brake, or the second controller, doesn't give back the power of the main one
+	desk.drive(5.f);
+	desk.send("command/trainbrakeset", sent(0.f));
+	desk.send("command/secondcontrollerset", sent(0.f));
+	CHECK(cutsPower(desk.leave()));
+}
+
 TEST_CASE("mqtt: the value a joint controller is told sets it where it was")
 {
 	for (int positions = 1; positions <= 64; ++positions)

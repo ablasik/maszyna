@@ -177,7 +177,8 @@ However it ends (the client says goodbye, crashes, or is silent for one and a ha
 - lets go of the buttons and the levers the client held;
 - takes the power off, if the client was the last one to give power with one of these: a controller (`mastercontroller...`, `secondcontroller...`,
   `jointcontrollerset`) or the cruise control (`tempomattoggle`), in the vehicle the player is in, and it still gives power, even when the keyboard
-  has moved it since. A controller that brakes and the brakes stay as they were.
+  has moved it since. A client that has set the controller to a value without power has given the power back: what the player gives after it
+  stays. A controller that brakes and the brakes stay as they were.
 
 In a pause this happens once it ends. The client isn't told, as it's gone: when it connects again, its lever may stand at power and the
 one of the simulator doesn't. Read `lever/mastercontrollerset/position`, and wait for the lever of the desk to come to zero.
